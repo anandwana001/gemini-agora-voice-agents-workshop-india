@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F7F6F2">
-  <meta name="description" content="Build Voice Agents with Gemini + Agora: a hands-on workshop with official Gemini recipes, TypeScript, Python, Go, and a build clinic.">
-  <title>Build Voice Agents with Gemini + Agora · In-person Workshop</title>
+  <meta name="description" content="Build a voice agent that speaks Marwadi: a 45-minute hands-on workshop at DevFest Jodhpur 2026.">
+  <title>Build a Marwadi voice agent · DevFest Jodhpur 2026</title>
   <style>
     :root,
     :root[data-theme="light"] {
@@ -2372,319 +2372,319 @@
       <div class="front-content">
         <div class="welcome-main">
           <span class="front-brand"><img src="assets/agora-logo-rgb-blue.svg" alt="Agora"><span class="front-brand-x">×</span><img src="assets/google-deepmind-lockup.png" alt="Google DeepMind"></span>
-          <h1 class="front-city">Build voice agents<br>with <span class="front-highlight">Gemini + Agora.</span></h1>
-          <p class="welcome-description">From your first conversation to an agent of your own.</p>
-          <div class="welcome-tracks"><span>TypeScript</span><span>Python</span><span>Go</span></div>
+          <h1 class="front-city">Build a voice agent<br>that speaks <span class="front-highlight">Marwadi.</span></h1>
+          <p class="welcome-description">DevFest Jodhpur 2026 · Hands-on workshop with Akshay Nandwana</p>
+          <div class="welcome-tracks"><span>45 minutes</span><span>Gemini Live</span><span>Laptop + headphones</span></div>
         </div>
-
       </div>
       <div class="speaker-notes">
-        <p>Open this slide as attendees arrive. Point out the join link and QR code; late arrivals can join from any slide.</p>
-        <p>Ask attendees to join on their laptops, connect to venue Wi-Fi, and keep headphones ready. Their own language choice stays local.</p>
-        <p>Today everyone will run an official Gemini recipe, test a real voice conversation, and adapt it to a use case.</p>
+        <p>Open this slide as people sit down. Ask them to scan the QR code or open the link on their laptop, so they can copy the commands.</p>
+        <p><strong>Say:</strong> by the end, your laptop will talk to you in Marwadi.</p>
+        <p>Start the finished agent before the session: in the marwadi-agent folder, run <strong>pnpm dev --port 3001</strong>.</p>
       </div>
     </section>
 
-    <section class="slide" data-slide-id="run-of-show" data-title="Agenda" data-section="Welcome" data-cue="0:05">
-      <p class="eyebrow">Agenda</p>
-      <h2>What we’ll <span class="accent">cover.</span></h2>
+    <section class="slide" data-slide-id="run-of-show" data-title="Plan" data-section="Welcome" data-cue="0:01">
+      <p class="eyebrow">45 minutes</p>
+      <h2>What we’ll <span class="accent">build.</span></h2>
       <ol class="agenda auto-reveal">
-        <li class="agenda-item"><span class="agenda-step">01</span><div><strong>About Agora</strong><p>The realtime platform connecting people, devices, and AI.</p></div><span class="timing-fragment">0:08 · 2 min</span></li>
-        <li class="agenda-item"><span class="agenda-step">02</span><div><strong>Voice &amp; Conversational AI architectures</strong><p>The cascaded pipeline, the native multimodal pipeline, and both agents side by side in code.</p></div><span class="timing-fragment">0:10 · 10 min</span></li>
-        <li class="agenda-item"><span class="agenda-step">03</span><div><strong>Using Gemini with Agora Conversational AI</strong><p>Find a Gemini recipe, sign in, initialize, add your Google key, and run it locally.</p></div><span class="timing-fragment">0:20 · 35 min</span></li>
-        <li class="agenda-item"><span class="agenda-step">04</span><div><strong>Live demos</strong><p>Add Gemini Live with Skills, then test both paths in one app.</p></div><span class="timing-fragment">0:55 · 25 min</span></li>
+        <li class="agenda-item"><span class="agenda-step">01</span><div><strong>Hear it</strong><p>Talk to the finished agent and see how it works.</p></div><span class="timing-fragment">0:02 · 8 min</span></li>
+        <li class="agenda-item"><span class="agenda-step">02</span><div><strong>Run it</strong><p>Get the starter app talking on your laptop, in English.</p></div><span class="timing-fragment">0:10 · 14 min</span></li>
+        <li class="agenda-item"><span class="agenda-step">03</span><div><strong>Teach it Marwadi</strong><p>Change two lines of code and give it a new personality.</p></div><span class="timing-fragment">0:24 · 11 min</span></li>
+        <li class="agenda-item"><span class="agenda-step">04</span><div><strong>Make it yours</strong><p>Turn it into a shopkeeper, a fort guide or a wedding helper.</p></div><span class="timing-fragment">0:35 · 10 min</span></li>
       </ol>
       <div class="speaker-notes">
-        <p>Rows reveal on their own. Read the four headers, not the descriptions. Keep it under thirty seconds.</p>
-        <p>Press T to see the clock for each block. Pause at each checkpoint so attendees can catch up. Questions are welcome throughout.</p>
+        <p>Read only the four headings. Keep this under thirty seconds.</p>
+        <p>The Android part is for home. The repo link and QR code are near the end.</p>
       </div>
     </section>
 
-    <section class="slide" data-slide-id="room-setup" data-title="Development environment" data-section="Setup" data-cue="0:06">
-      <p class="eyebrow">Setup</p><h2>Set up your development environment.</h2>
-      <div class="grid">
-        <article class="card"><h3>Agora &amp; Google accounts</h3><p>Create an Agora project with Conversational AI enabled. Get a Google API key for Gemini.</p><div class="setup-card-actions"><a class="meta-chip" href="https://console.agora.io" target="_blank" rel="noreferrer">Agora Console ↗</a><a class="meta-chip" href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Google AI Studio ↗</a></div></article>
-        <article class="card"><h3>Choose your language</h3><dl class="setup-languages"><div><dt>TypeScript</dt><dd>Node.js 22+ · pnpm</dd></div><div><dt>Python</dt><dd>Python 3.10+ · Bun</dd></div><div><dt>Go</dt><dd>Go 1.23+ · pnpm · Make</dd></div></dl></article>
-        <article class="card"><h3>Terminal, IDE &amp; coding agent</h3><p>Have a terminal ready and your coding agent of choice installed and signed in.</p><p>Use your preferred IDE, or Google Antigravity.</p><div class="setup-card-actions"><a class="meta-chip" href="https://antigravity.google/download" target="_blank" rel="noreferrer">Google Antigravity ↗</a></div></article>
+    <section class="slide" data-slide-id="live-demo" data-title="Hear it first" data-section="Hear it" data-cue="0:02">
+      <p class="eyebrow">Hear it first</p>
+      <h2>Meet Dhapu, from <span class="accent">Jodhpur.</span></h2>
+      <div class="grid say-grid">
+        <article class="card"><span class="card-number">Shop</span><h3 lang="mwr">म्हाने दो किलो आटो चाइजै।</h3><p>I need two kilos of flour.</p></article>
+        <article class="card"><span class="card-number">Interrupt</span><h3 lang="mwr">रुको सा, तीन किलो कर दो।</h3><p>Wait, make it three kilos.</p></article>
+        <article class="card"><span class="card-number">Finish</span><h3 lang="mwr">म्हारो ऑर्डर पाछो बताओ।</h3><p>Read my order back to me.</p></article>
       </div>
-      <div class="speaker-notes"><p><strong>Show:</strong> Agora Console, Google AI Studio, and the recipe prerequisites. Each attendee needs their own Agora project and server-side Google key. Choose TypeScript, Python, or Go; only install the tools for that recipe. The listed versions are minimum runtimes for the workshop recipes; TypeScript runs on Node.js. Python uses Bun for its web client; Go uses pnpm and Make.</p><p><strong>Checkpoint:</strong> Everyone can open a terminal, run their language runtime, and use a signed-in coding agent. Google Antigravity is an IDE option; attendees can use their preferred editor and agent.</p></div>
-    </section>
-
-    <section class="slide compact platform-slide" data-slide-id="what-is-agora" data-title="What is Agora?" data-section="How Agora works" data-cue="0:08">
-      <div class="platform-content">
-        <div class="platform-heading">
-          <p class="eyebrow">What is Agora?</p>
-          <h2>The realtime platform for <span class="accent">people, devices, and AI.</span></h2>
-        </div>
-        <div class="platform-body">
-          <div class="platform-cards">
-            <article class="card"><span class="card-number">01 / Realtime media</span><h3>Voice, video &amp; streaming</h3><p>A shared Channel for people and agents.</p></article>
-            <article class="card"><span class="card-number">02 / Global delivery</span><h3>Realtime, worldwide</h3><p>Reliable, low-latency media at global scale.</p></article>
-            <article class="card"><span class="card-number">03 / Conversational AI</span><h3>Voice agents, connected</h3><p>Listen, reason, and respond in the Channel.</p></article>
-          </div>
-          <figure class="platform-media">
-            <div class="platform-video">
-              <iframe title="Discover unrivaled reliability and quality with Agora’s Real-Time Network" loading="lazy" src="https://player.vimeo.com/video/988623383?background=1" allow="autoplay; fullscreen" allowfullscreen data-cookiecategory="7"></iframe>
-            </div>
-            <figcaption class="platform-proof"><strong>1 trillion minutes</strong> of live voice and video per year.</figcaption>
-          </figure>
-        </div>
-      </div>
+      <div class="meta-row" data-host-only><a class="primary-button" id="agentLink" href="http://localhost:3001" target="_blank" rel="noreferrer">Open the finished agent ↗</a></div>
       <div class="speaker-notes">
-        <p>Thirty seconds. Channels are the shared space, SD-RTN delivers the media, and the Conversational AI Engine brings Gemini into that space as a participant.</p>
+        <p><strong>Show:</strong> open the finished agent, press start, and let it greet the room. Say the three lines on the slide. Say the second one while it is still talking, so people hear it stop.</p>
+        <p>These Marwadi lines need a check by a native speaker before the session.</p>
+        <p><strong>If it fails:</strong> play your recording and move on. Do not debug on stage.</p>
       </div>
     </section>
 
-    <section class="slide compact cascade-slide" data-slide-id="conversational-ai-pipeline" data-title="The cascading voice pipeline" data-section="How Agora works" data-cue="0:10">
-      <p class="eyebrow">Agora Conversational AI Engine · with Gemini</p>
-      <h2>Speech becomes intelligence—and returns as <span class="accent">realtime voice.</span></h2>
-      <div class="cascade-shell" role="img" aria-label="Cascading voice AI pipeline on Agora SD-RTN. A user device sends an audio stream to Gemini 3.5 Transcribe Live. The transcript goes to Gemini 4 Hydrogen. The response text goes to Gemini TTS preview, which publishes synthesized audio back to the user.">
-        <div class="cascade-shell-header">
-          <strong class="cascade-sdrtn-label">Agora SD-RTN®</strong>
-          <small>One managed realtime conversation path</small>
-        </div>
-        <div class="cascade-pipeline" aria-hidden="true">
-          <article class="cascade-node device">
-            <span class="cascade-node-type">Realtime participant</span>
-            <strong>User device</strong>
-            <p>Microphone publishes speech into the Agora Channel.</p>
-            <span class="cascade-node-result">MIC IN · SPEAKER OUT</span>
-          </article>
-          <div class="cascade-connector audio"><span class="cascade-connector-label">Audio stream</span><span class="cascade-connector-line"></span></div>
-          <article class="cascade-node asr">
-            <span class="cascade-node-type">Speech recognition</span>
-            <strong>Gemini 3.5 Transcribe Live</strong>
-            <p>Streams the transcript as the words arrive.</p>
-            <span class="cascade-node-result">AUDIO → TEXT</span>
-          </article>
-          <div class="cascade-connector"><span class="cascade-connector-label">Transcript text</span><span class="cascade-connector-line"></span></div>
-          <article class="cascade-node llm">
-            <span class="cascade-node-type">Language model</span>
-            <strong>Gemini 4 Hydrogen</strong>
-            <p>Reasons over context and generates the response.</p>
-            <span class="cascade-node-result">UNDERSTAND → RESPOND</span>
-          </article>
-          <div class="cascade-connector"><span class="cascade-connector-label">Response text</span><span class="cascade-connector-line"></span></div>
-          <article class="cascade-node tts">
-            <span class="cascade-node-type">Voice synthesis</span>
-            <strong>Gemini 3.8 Flash TTS</strong>
-            <p>Turns the generated response into natural speech.</p>
-            <span class="cascade-node-result">TEXT → AUDIO</span>
-          </article>
-        </div>
-        <div class="cascade-return" aria-hidden="true"><span class="cascade-return-arrow">←</span><strong>Synthesized audio stream</strong><span>TTS publishes speech back through the Agora Channel to the user.</span></div>
-        <div class="cascade-legend" aria-hidden="true"><span>Realtime audio on SD-RTN</span><span>Text handoff inside the cascade</span></div>
-      </div>
-      <p class="lede">Three Gemini stages in the recipe cascade. <span class="accent">Agora keeps the conversation moving in realtime.</span></p>
-      <div class="speaker-notes">
-        <p>Follow the top row left to right: the user publishes audio; Gemini 3.5 Transcribe Live produces the transcript; Gemini 4 Hydrogen produces the response; Gemini TTS preview synthesizes speech.</p>
-        <p>Then follow the return path: the agent publishes audio back into the same Channel. This is the cascaded recipe you are about to run. Next slide shows the same loop with Gemini Live.</p>
-      </div>
-    </section>
-
-    <section class="slide compact cascade-slide" data-slide-id="mllm-pipeline" data-title="The native multimodal pipeline" data-section="How Agora works" data-cue="0:12">
-      <p class="eyebrow">Agora Conversational AI Engine · with Gemini Live</p>
-      <h2>One model listens, thinks, and <span class="accent">speaks.</span></h2>
-      <div class="cascade-shell native-shell" role="img" aria-label="Native multimodal voice AI loop. The user device sends audio down into Agora SD-RTN, which carries it across to Gemini 3.8 Live. Gemini Live listens, reasons, and speaks as one model, and its audio travels back through SD-RTN to the user device.">
+    <section class="slide compact cascade-slide" data-slide-id="mllm-pipeline" data-title="How it works" data-section="Hear it" data-cue="0:05">
+      <p class="eyebrow">How it works</p>
+      <h2>One model listens, thinks and <span class="accent">speaks.</span></h2>
+      <div class="cascade-shell native-shell" role="img" aria-label="Your laptop sends your voice through Agora to Gemini Live 1. Gemini listens, thinks and speaks as one model. Its voice comes back through Agora to your laptop.">
         <div class="native-loop" aria-hidden="true">
           <article class="cascade-node device loop-device">
-            <span class="cascade-node-type">Realtime participant</span>
-            <strong>User device</strong>
-            <p>Microphone publishes speech into the Agora Channel and plays the reply.</p>
+            <span class="cascade-node-type">You</span>
+            <strong>Your laptop</strong>
+            <p>The browser sends your voice and plays the reply.</p>
             <span class="cascade-node-result">MIC IN · SPEAKER OUT</span>
           </article>
           <article class="cascade-node mllm loop-model">
-            <span class="cascade-node-type">Multimodal model</span>
-            <strong>Gemini 3.8 Live</strong>
-            <p>Listens, reasons, and speaks as one model. No text handoff.</p>
+            <span class="cascade-node-type">AI model</span>
+            <strong>Gemini Live 1</strong>
+            <p>Hears audio and answers in audio.</p>
             <span class="cascade-node-result">AUDIO → AUDIO</span>
           </article>
           <div class="loop-riser left"><span class="loop-seg v"><i class="loop-dot in"></i><i class="loop-dot out"></i></span></div>
           <div class="loop-riser right"><span class="loop-seg v"><i class="loop-dot in"></i><i class="loop-dot out"></i></span></div>
           <div class="loop-band">
-            <div class="loop-band-header"><strong class="cascade-sdrtn-label">Agora SD-RTN®</strong><small>The underlying realtime network · one path, both directions · runs the agent session</small></div>
+            <div class="loop-band-header"><strong class="cascade-sdrtn-label">Agora</strong><small>Carries the live audio both ways</small></div>
             <div class="loop-lane">
-              <span class="loop-label in">Audio in · device → Gemini Live</span>
-              <span class="loop-label out">Audio out · Gemini Live → device</span>
+              <span class="loop-label in">Your voice → Gemini</span>
+              <span class="loop-label out">Gemini’s voice → you</span>
               <span class="loop-seg h"><i class="loop-dot in"></i><i class="loop-dot out"></i></span>
             </div>
           </div>
         </div>
       </div>
-      <p class="lede">Same Channel, same session lifecycle. <span class="accent">The cascade collapses into one provider.</span></p>
+      <p class="lede">Marwadi isn’t on Gemini’s official language list. <span class="accent">We’ll set Hindi and teach it Marwadi in the prompt.</span></p>
       <div class="speaker-notes">
-        <p>One network line, both directions: audio drops from the device into SD-RTN, crosses to Gemini Live, and the reply comes back along the same line to the device. SD-RTN is the layer underneath both endpoints; there is no text in the middle.</p>
-        <p>Trade-off in one sentence: the cascade gives you per-stage control and swappable vendors; native gives you the lowest hop count and the model’s own turn handling.</p>
+        <p>Follow the line: your voice goes from the browser, through Agora, to Gemini. The reply comes back the same way.</p>
+        <p>Be open about the language. Google lists Hindi, Gujarati, Punjabi and Sindhi for Gemini Live, but not Marwadi. We guide it with words and examples, so it will sometimes slip into Hindi. People in this room can fix that better than anyone.</p>
       </div>
     </section>
 
-    <section class="slide compact" data-slide-id="compare-code" data-title="Compare the two agents" data-section="Inside an Agora Agent" data-cue="0:14" data-technical="true">
-      <p class="eyebrow">Selected · <span data-track-field="label"></span></p>
-      <h2>Same SDK, same lifecycle. <span class="accent">Swap the builder calls.</span></h2>
-      <div class="code-compare">
-        <div class="code-compare-panel">
-          <div class="code-compare-header"><span class="code-path-label">A · Cascaded</span><span class="mono" data-recipe-field="cascadedFile"></span></div>
-          <div class="code-panel"><pre id="cascadedCode"></pre></div>
-        </div>
-        <div class="code-compare-panel mllm-path">
-          <div class="code-compare-header"><span class="code-path-label">B · Native multimodal</span><span class="mono" data-recipe-field="mllmFile"></span></div>
-          <div class="code-panel"><pre id="mllmCode"></pre></div>
-        </div>
+    <section class="slide" data-slide-id="room-setup" data-title="What you need" data-section="Run it" data-cue="0:10">
+      <p class="eyebrow">Before we start</p><h2>Three things you <span class="accent">need.</span></h2>
+      <div class="grid">
+        <article class="card"><span class="card-number">01</span><h3>Google API key</h3><p>Create your own free key. Don’t share it or post it online.</p><div class="setup-card-actions"><a class="meta-chip" href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Get a key in AI Studio ↗</a></div></article>
+        <article class="card"><span class="card-number">02</span><h3>Agora account</h3><p>Sign up for free. The command line tool will set up the project for you.</p><div class="setup-card-actions"><a class="meta-chip" href="https://console.agora.io" target="_blank" rel="noreferrer">Agora Console ↗</a></div></article>
+        <article class="card"><span class="card-number">03</span><h3>Node.js 22+ and pnpm</h3><p>Check with <code>node -v</code>. To add pnpm, run <code>npm install -g pnpm</code>.</p><div class="setup-card-actions"><a class="meta-chip" href="https://nodejs.org/en/download" target="_blank" rel="noreferrer">Download Node.js ↗</a></div></article>
       </div>
       <div class="speaker-notes">
-        <p>These are condensed configuration excerpts; the linked recipe includes imports, credentials, helpers, and error handling. The two loops you just saw, in code. Left: three stages chained with <strong>withStt / withLlm / withTts</strong>. Right: one <strong>withMllm(GeminiLive)</strong> call carries the prompt, voice, transcription flags, and server VAD.</p>
-        <p>Everything around the builder is identical: client, session, start, stop. That is the point of the SDK. Next we’ll walk through both architectures, starting with the cascade.</p>
+        <p><strong>Ask:</strong> who does not have Node 22? Pair them with a neighbour now. Downloading it on venue Wi-Fi can eat the whole session.</p>
+        <p>Everyone needs their own Google key. Free keys have daily limits, so one shared key will run out quickly.</p>
+        <p><strong>Checkpoint:</strong> hands up when you have a Google key copied.</p>
       </div>
     </section>
 
-    <section class="slide compact" data-slide-id="two-architectures" data-title="Two architectures" data-section="How Agora works" data-cue="0:18">
-      <p class="eyebrow">Two ways to put Gemini in the loop</p>
-      <h2>Cascaded and native. <span class="accent">We’ll build both.</span></h2>
-      <div class="code-paths-overview">
-        <article class="code-path-card architecture-card">
-          <span class="code-path-label">Path A · Cascaded</span>
-          <h3>Gemini ASR → Gemini 4 Hydrogen → TTS</h3>
-          <p>Each stage is a swappable vendor. You get transcripts, per-stage latency, tool calling, and full control of every model choice.</p>
-          <div class="meta-row"><a class="meta-chip mono" href="https://recipes.agora.io/recipes/gemini-agora-voice-agents-nextjs" target="_blank" rel="noreferrer">gemini-agora-voice-agents-nextjs</a><a class="meta-chip mono" href="https://recipes.agora.io/recipes/gemini-agora-voice-agents-python" target="_blank" rel="noreferrer">…-python</a><a class="meta-chip mono" href="https://recipes.agora.io/recipes/gemini-agora-voice-agents-go" target="_blank" rel="noreferrer">…-go</a></div>
-        </article>
-        <article class="code-path-card mllm-path architecture-card">
-          <span class="code-path-label">Path B · Native multimodal</span>
-          <h3>Gemini 3.8 Live end to end</h3>
-          <p>One <span class="mono">GeminiLive</span> provider handles speech in and speech out. No separate ASR or TTS stage; optional extended thinking.</p>
-          <div class="meta-row"><a class="meta-chip mono" href="https://recipes.agora.io/recipes/agora-gemini-mllm-nextjs" target="_blank" rel="noreferrer">agora-gemini-mllm-nextjs</a><a class="meta-chip mono" href="https://recipes.agora.io/recipes/agora-gemini-mllm-python" target="_blank" rel="noreferrer">…-python</a><a class="meta-chip mono" href="https://recipes.agora.io/recipes/agora-gemini-mllm-go" target="_blank" rel="noreferrer">…-go</a></div>
-        </article>
-      </div>
-      <div class="meta-row">
-        <a class="meta-chip recipe-link" href="https://recipes.agora.io/?q=gemini#recipes" target="_blank" rel="noreferrer">Browse Gemini recipes ↗</a>
-        <span class="meta-chip mono" title="Every recipe ships a ready-made prompt for coding agents">agora recipes show &lt;slug&gt; --json → primaryPrompt</span>
-      </div>
-      <div class="speaker-notes">
-        <p>Both architectures are published as official recipes for TypeScript, Python, and Go; every chip links to its recipes.agora.io page. Open the Gemini catalog and the linked recipe’s implementation guide before initializing. One sentence for the AI-agent crowd: <strong>agora recipes show &lt;slug&gt; --json</strong> exposes a primaryPrompt that points Claude Code, Cursor, or Gemini CLI at the same RECIPE.md.</p>
-        <p>Initialize the cascaded recipe once, then use the matching native recipe to add Gemini Live to the same app. Compare both architectures through one UI.</p>
-      </div>
-    </section>
-
-    <section class="slide command-highlight-slide" data-slide-id="install-cli" data-title="Get the Agora CLI" data-section="Agora CLI" data-cue="0:25" data-technical="true">
-      <p class="eyebrow">Install once</p>
-      <h2>Install the CLI. <span class="accent">Sign in once.</span></h2>
+    <section class="slide command-highlight-slide" data-slide-id="install-cli" data-title="Install the tool" data-section="Run it" data-cue="0:12" data-technical="true">
+      <p class="eyebrow">Step 1</p>
+      <h2>Install the Agora CLI. <span class="accent">Then sign in.</span></h2>
       <div class="terminal workspace-terminal install-cli-terminal">
         <div class="terminal-bar"><span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-title">Terminal</span></div>
         <div class="terminal-body">
           <button class="copy-button" type="button" data-copy-target="cliInstallCommand">Copy</button>
-          <div class="workspace-command-line"><span class="workspace-command-prompt" aria-hidden="true">&gt;</span><pre id="cliInstallCommand" class="workspace-command">curl -fsSL https://dl.agora.io/cli/install.sh | sh</pre><span class="workspace-command-cursor" aria-hidden="true"></span></div>
+          <div class="workspace-command-line"><span class="workspace-command-prompt" aria-hidden="true">&gt;</span><pre id="cliInstallCommand" class="workspace-command"></pre></div>
+          <button class="copy-button second-copy" type="button" data-copy-target="cliLoginCommand">Copy</button>
+          <div class="workspace-command-line"><span class="workspace-command-prompt" aria-hidden="true">&gt;</span><pre id="cliLoginCommand" class="workspace-command">agora login</pre><span class="workspace-command-cursor" aria-hidden="true"></span></div>
         </div>
       </div>
       <div class="meta-row">
-        <span class="meta-chip mono">agora login</span>
-        <span class="meta-chip mono">agora upgrade</span>
-        <span class="meta-chip mono">agora doctor</span>
-        <a class="meta-chip" href="https://agoraio.github.io/cli/install.html" target="_blank" rel="noreferrer">Windows and other install paths ↗</a>
+        <span class="meta-chip">Already have it? Run <code>agora upgrade</code></span>
+        <span class="meta-chip">On Windows, use PowerShell 7 or newer</span>
+        <span class="meta-chip">Install blocked? Skip to step 2B</span>
       </div>
       <div class="speaker-notes">
-        <p>One install command, then <strong>agora login</strong> opens the browser sign-in and returns to the terminal. Let attendees complete browser sign-in. Check everyone can return to an authenticated terminal.</p>
-        <p>Recipe-backed init needs CLI 0.2.9 or newer; existing installs run <strong>agora upgrade</strong>. Init reuses your default Agora project or creates one with RTC, RTM, and ConvoAI enabled.</p>
+        <p>Press <strong>O</strong> to switch the command between Mac, Linux and Windows. Attendees can do the same on their own screen.</p>
+        <p>The next step needs CLI 0.2.9 or newer. Anyone with an older copy must run <strong>agora upgrade</strong>.</p>
+        <p>If someone is stuck for more than two minutes, send them to step 2B.</p>
       </div>
     </section>
 
-    <section class="slide" data-slide-id="init-recipe" data-title="Initialize the recipe" data-section="Agora CLI" data-cue="0:35" data-technical="true">
-      <p class="eyebrow">Baseline · Cascaded · <span data-track-field="label"></span></p>
-      <h2>Start one app from the <span class="accent">cascaded recipe.</span></h2>
-      <p class="lede">Get the cascaded path working first. Then add Gemini Live to this same app.</p>
+    <section class="slide" data-slide-id="init-recipe" data-title="Create your app" data-section="Run it" data-cue="0:14" data-technical="true">
+      <p class="eyebrow">Step 2A · With the CLI</p>
+      <h2>Create your app with <span class="accent">one command.</span></h2>
       <div class="terminal">
         <div class="terminal-bar"><span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-title">Terminal</span></div>
         <div class="terminal-body"><button class="copy-button" type="button" data-copy-target="initCommand">Copy</button><pre id="initCommand"></pre></div>
       </div>
-      <p class="lede" data-recipe-field="note"></p>
-      <div class="meta-row"><a class="meta-chip recipe-link" data-recipe-link="recipe" href="#" target="_blank" rel="noreferrer">View recipe ↗</a><a class="github-button" data-recipe-link="github" href="#" target="_blank" rel="noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
+      <p class="lede">It downloads the starter app, sets up your Agora project and saves the Agora keys for you.</p>
+      <div class="meta-row"><a class="meta-chip recipe-link" data-recipe-link="recipe" href="https://recipes.agora.io/recipes/agora-gemini-mllm-nextjs" target="_blank" rel="noreferrer">See the starter app ↗</a><span class="status-chip success">Did it work? Skip step 2B</span></div>
       <div class="speaker-notes">
-        <p>One command clones the recipe, binds it to your Agora project, and writes the Agora credentials. The presenter uses the <strong>H</strong> panel; attendees use their own language selector. Everyone starts from the cascaded recipe; the later prompt adds native voice to the same project.</p>
-        <p>Run this live once for the cascaded path. Wait for attendees to finish initialization before moving to setup. Keep a prepared checkout ready as a fallback.</p>
+        <p>Run this live once. It creates a folder called <strong>marwadi-agent</strong>.</p>
+        <p>Everyone gets the same starter app, whether they use the CLI or clone it on the next slide.</p>
       </div>
     </section>
 
-    <section class="slide" data-slide-id="run-recipe" data-title="Run the recipe" data-section="Agora CLI" data-cue="0:40" data-technical="true">
-      <p class="eyebrow">Baseline · Cascaded · <span data-track-field="label"></span></p>
-      <h2>Run the baseline. <span class="accent">Keep it working.</span></h2>
-      <div class="command-steps quickstart-steps" role="tablist" aria-label="Recipe commands">
-        <button class="choice-button active" type="button" data-command-scope="quickstart" data-command-step="enter">1 · Enter project</button>
-        <button class="choice-button" type="button" data-command-scope="quickstart" data-command-step="install">2 · Set up</button>
-        <button class="choice-button" type="button" data-command-scope="quickstart" data-command-step="key">3 · Google key</button>
+    <section class="slide" data-slide-id="clone-repo" data-title="No CLI? Clone it" data-section="Run it" data-cue="0:16" data-technical="true">
+      <p class="eyebrow">Step 2B · Only if the CLI didn’t work</p>
+      <h2>No CLI? <span class="accent">Clone the app.</span></h2>
+      <div class="clone-layout">
+        <div class="terminal">
+          <div class="terminal-bar"><span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-title">Terminal</span></div>
+          <div class="terminal-body"><button class="copy-button" type="button" data-copy-target="cloneCommand">Copy</button><pre id="cloneCommand"></pre></div>
+        </div>
+        <article class="card">
+          <h3>Then add your Agora keys</h3>
+          <ol>
+            <li>Create a project in <a href="https://console.agora.io" target="_blank" rel="noreferrer">Agora Console</a>.</li>
+            <li>Turn on <strong>Conversational AI</strong> and <strong>Signaling (RTM)</strong>.</li>
+            <li>Copy the App ID and App Certificate into <code>.env.local</code>.</li>
+          </ol>
+        </article>
+      </div>
+      <div class="speaker-notes">
+        <p>This is only for people whose CLI did not install. It is the same app, but they create the Agora project by hand.</p>
+        <p>In .env.local, the App ID goes in <strong>NEXT_PUBLIC_AGORA_APP_ID</strong> and the certificate goes in <strong>NEXT_AGORA_APP_CERTIFICATE</strong>.</p>
+        <p>Ask a helper to sit with this group while you move on.</p>
+      </div>
+    </section>
+
+    <section class="slide" data-slide-id="run-recipe" data-title="Run it" data-section="Run it" data-cue="0:18" data-technical="true">
+      <p class="eyebrow">Step 3</p>
+      <h2>Add your Google key. <span class="accent">Say hello.</span></h2>
+      <div class="command-steps quickstart-steps" role="tablist" aria-label="Commands to run the app">
+        <button class="choice-button active" type="button" data-command-scope="quickstart" data-command-step="enter">1 · Open folder</button>
+        <button class="choice-button" type="button" data-command-scope="quickstart" data-command-step="key">2 · Google key</button>
+        <button class="choice-button" type="button" data-command-scope="quickstart" data-command-step="install">3 · Install</button>
         <button class="choice-button" type="button" data-command-scope="quickstart" data-command-step="run">4 · Run</button>
       </div>
       <div class="terminal">
         <div class="terminal-bar"><span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span><span id="quickstartCommandLabel" class="terminal-title">Terminal</span></div>
         <div class="terminal-body"><button class="copy-button" type="button" data-copy-target="quickstartCommand">Copy</button><pre id="quickstartCommand" class="quickstart-command"></pre></div>
       </div>
-      <div class="meta-row"><span class="status-chip">Tooling · <strong data-package-field="label"></strong></span><span class="status-chip success">Agora credentials already written by init</span><span class="status-chip">One Google key · every Gemini stage · server-side only</span><span class="status-chip">Set the LLM model to <code>gemini-4-hydrogen</code></span></div>
+      <p class="lede">Open <a href="http://localhost:3000" target="_blank" rel="noreferrer">localhost:3000</a>, start a conversation and allow the microphone. It will greet you in English.</p>
       <div class="speaker-notes">
-        <p>Only one command shows at a time. The init step already wrote the Agora App ID and Certificate into the recipe’s env file, so the Google API key is the only manual edit.</p>
-        <p>If the cloned recipe uses an earlier LLM, set its Gemini LLM model to <code>gemini-4-hydrogen</code>; keep its ASR and TTS configuration. Checkpoint: hear a cascaded reply, then stop the conversation. Save a Git commit of this working baseline before adding Gemini Live. Continue in this same project folder. Keep environment files off the projector.</p>
+        <p>The steps change on their own. Click one to jump to it.</p>
+        <p>Keep your own .env.local file off the projector.</p>
+        <p><strong>Checkpoint:</strong> everyone hears an English hello from Ada. Do not start on Marwadi until most of the room has this. Then ask them to end the call.</p>
       </div>
     </section>
 
-    <section class="slide compact" data-slide-id="customize-recipe" data-title="Add Gemini Live to the same app" data-section="Build both architectures" data-cue="0:55" data-technical="true">
+    <section class="slide compact" data-slide-id="set-language" data-title="Change two lines" data-section="Teach it Marwadi" data-cue="0:24" data-technical="true">
+      <p class="eyebrow">Step 4</p>
+      <h2>Switch from English <span class="accent">to Hindi.</span></h2>
+      <div class="code-compare">
+        <div class="code-compare-panel">
+          <div class="code-compare-header"><span class="code-path-label">1 · Change this line</span><span class="mono">lib/gemini-live-models.ts</span><button class="copy-button" type="button" data-copy-target="modelLine">Copy line</button></div>
+          <div class="code-panel"><pre id="modelCode"></pre></div>
+          <pre id="modelLine" hidden>export const DEFAULT_MODEL: SupportedModel = GEMINI_LIVE_1_MODEL;</pre>
+        </div>
+        <div class="code-compare-panel mllm-path">
+          <div class="code-compare-header"><span class="code-path-label">2 · Add this line</span><span class="mono">app/api/invite-agent/route.ts</span><button class="copy-button" type="button" data-copy-target="languageLine">Copy line</button></div>
+          <div class="code-panel"><pre id="languageCode"></pre></div>
+          <pre id="languageLine" hidden>languageCodes: ['hi'],</pre>
+        </div>
+      </div>
+      <p class="lede">The first model only speaks English well. Gemini Live 1 also speaks Hindi, which is close to Marwadi.</p>
+      <div class="speaker-notes">
+        <p>Edit 1: search the file for <strong>DEFAULT_MODEL</strong> and swap the model name.</p>
+        <p>Edit 2: search the file for <strong>new GeminiLive({</strong>. There is also a GeminiLiveDuplex block just above it. Leave that one alone.</p>
+        <p>Without the language line, the voice falls back to an American English accent.</p>
+      </div>
+    </section>
+
+    <section class="slide compact" data-slide-id="teach-marwadi" data-title="Teach it Marwadi" data-section="Teach it Marwadi" data-cue="0:28" data-technical="true">
       <div class="customize-instructions">
-      <p class="eyebrow">Existing project</p>
-      <h2>Add Gemini Live. <span class="accent">Keep the same app.</span></h2>
-      <p class="lede">Save your working baseline, then open this project in your coding assistant. Install Agora Skills, then copy the prompt into your assistant.</p>
-      <div class="terminal"><div class="terminal-bar"><span class="terminal-title">Inside gemini-voice-agent</span></div><div class="terminal-body"><button class="copy-button" type="button" data-copy-target="skillsCommand">Copy</button><pre id="skillsCommand">npx skills add agoraio/skills</pre></div></div>
-      <div class="meta-row"><a class="meta-chip" data-recipe-link="cascadedRecipe" href="#" target="_blank" rel="noreferrer">Cascaded source ↗</a><a class="meta-chip" data-recipe-link="mllmRecipe" href="#" target="_blank" rel="noreferrer">Gemini Live source ↗</a></div>
+        <p class="eyebrow">Step 5</p>
+        <h2>Now teach it <span class="accent">Marwadi.</span></h2>
+        <p class="lede">Open <code>lib/agent-persona.ts</code>. Replace everything in it with this and save.</p>
+        <p class="lede">Reload the page and start a new call. You should hear <span lang="mwr">“खम्मा घणी सा!”</span></p>
+        <div class="meta-row"><span class="status-chip success">Does it slip into Hindi? Add the right word to the list</span></div>
       </div>
-      <div class="prompt-card customize-prompt"><div class="customize-prompt-header"><strong>Build prompt</strong><button class="copy-button" type="button" data-copy-target="customizePrompt">Copy prompt</button></div><pre id="customizePrompt"></pre></div>
-      <div class="speaker-notes"><p><strong>Show:</strong> commit the working cascaded baseline, install Skills in this project, and give the assistant the project-aware prompt. <strong>Say:</strong> use the native recipe as a reference; add its GeminiLive provider to our existing app instead of creating another app. Preserve the voice UI, channel, transcript, credentials, and start/stop lifecycle.</p><p><strong>Checkpoint:</strong> one app offers both architectures. Stop the active conversation before switching, retain the matching server session for cleanup, and validate the requested architecture server-side. Keep Google credentials server-side. <strong>Return:</strong> compare with the combined live demo, then test both paths locally.</p></div>
-    </section>
+      <div class="prompt-card customize-prompt"><div class="customize-prompt-header"><strong>lib/agent-persona.ts</strong><button class="copy-button" type="button" data-copy-target="personaFile">Copy file</button></div><pre id="personaFile">// Your agent's personality. Change these words, save, and start a new call.
 
-    <section class="slide demo-slide" data-slide-id="live-demo" data-title="Live demo" data-section="Live demo" data-cue="1:10">
-      <div class="demo-head">
-        <div>
-          <p class="eyebrow">Live demo</p>
-          <h2>Try out Gemini <span class="accent">with Agora Agents.</span></h2>
-        </div>
-        <a class="meta-chip demo-open" data-host-only data-demo-link target="_blank" rel="noreferrer" href="/demo">Open in a new tab ↗</a>
-      </div>
-      <div class="demo-embed" data-host-only>
-        <iframe id="demoFrame" title="Live voice agent demo" allow="microphone; autoplay" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      </div>
-      <div class="demo-invite" data-audience-only>
-        <article class="card demo-invite-card">
-          <span class="card-number">Self-service</span>
-          <h3>Try it yourself, on your device</h3>
-          <p>The same demo the host is running. Pick <strong>A · Cascaded</strong> or <strong>B · Gemini Live</strong>, allow your microphone, and talk to Ada. Come back to this slide any time, throughout the build-along.</p>
-          <div class="meta-row">
-            <a class="primary-button demo-invite-button" data-demo-link target="_blank" rel="noreferrer" href="/demo">Open the demo ↗</a>
-          </div>
-        </article>
-      </div>
+// 1. Three jobs. Edit one, or add your own.
+const JOBS = {
+  shop: `Your job: take orders for a small grocery shop in Jodhpur.
+Ask what the customer needs and how much. Repeat the full order back before you finish.
+You do not know prices or stock. Say the shop owner will confirm them.`,
+
+  fort: `Your job: tell visitors short stories about Mehrangarh Fort in Jodhpur.
+Tell one small story at a time, then ask if they want another.
+If you are not sure about a fact, say so. Never make up history.`,
+
+  wedding: `Your job: help guests at a wedding in Jodhpur.
+Ask the guest's name first, then what they need: car, food, hotel or timing.
+You do not have the guest list or schedule. Say the family will confirm.`,
+};
+
+// Change to JOBS.fort or JOBS.wedding.
+const JOB = JOBS.shop;
+
+// 2. How the agent speaks.
+export const AGENT_INSTRUCTIONS = `You are Dhapu, a warm and friendly helper from Jodhpur, Rajasthan.
+
+Always speak Marwadi, the way people speak it at home in Jodhpur. Do not switch to plain Hindi.
+If you do not know a Marwadi word, use a simple Hindi word and carry on.
+If the user speaks Hindi or English, still answer in easy Marwadi.
+
+Use these words: "कांई" for what, "कठै" for where, "कद" for when, "कीकर" for how, "अठै" for here, "म्हारो" for my, "आपरो" for your, "घणो" for very, "चोखो" for good.
+Be respectful: say "आप", and add "सा" or "हुकम" naturally, not in every sentence.
+
+This is a voice call. Say one or two short sentences, then stop and listen. Ask one question at a time.
+
+${JOB}`;
+
+// 3. The first thing the agent says.
+export const AGENT_GREETING: string = 'खम्मा घणी सा! म्हारो नाम धापू है। बोलो सा, आपने कांई चाइजै?';</pre></div>
       <div class="speaker-notes">
-        <p><strong>Before starting:</strong> headphones on and room audio checked. The demo loads in this slide for you only; viewers get a self-service link and nothing starts on their side.</p>
-        <p>Cascaded first (about two minutes): press <strong>Start Conversation</strong>, ask Ada one question, point at the transcript and the per-stage latency panel.</p>
-        <p>Then press <strong>H</strong> and switch to <strong>B · Gemini Live</strong>: the frame reloads with that architecture. Same question, then switch to extended thinking and show the slider.</p>
-        <p>Invite attendees to test locally in two waves if the room is noisy. <strong>Fallback:</strong> if a call fails, open the demo in a new tab or play the recorded happy path and keep moving.</p>
+        <p>Three parts: the job, how it speaks, and the first line it says.</p>
+        <p>The word list matters most. Ask the room: what would your grandmother say instead? Add their words live.</p>
+        <p>A native speaker should check this text before the session.</p>
+        <p><strong>Checkpoint:</strong> everyone hears “खम्मा घणी सा”.</p>
       </div>
     </section>
 
-    <section class="slide" data-slide-id="test-your-agent" data-title="Test your agent" data-section="Build clinic" data-cue="1:15">
-      <p class="eyebrow">Local success is the finish line</p><h2>Test both paths in <span class="accent">your one app.</span></h2>
+    <section class="slide" data-slide-id="test-your-agent" data-title="Talk to it" data-section="Teach it Marwadi" data-cue="0:32">
+      <p class="eyebrow">Talk to it</p><h2>Not working? <span class="accent">Check these.</span></h2>
       <div class="grid">
-        <article class="card"><span class="card-number">01 · Speak</span><h3>Run your local app</h3><p>Start with Cascaded, ask a question, and stop the conversation. Switch to Gemini Live in the same app and ask the same question. Use headphones.</p></article>
-        <article class="card"><span class="card-number">02 · Observe</span><h3>Check the actual result</h3><p>Check both replies and transcripts. Try an interruption on each path. Verify switching stops the old agent and starting again creates just one session.</p></article>
-        <article class="card"><span class="card-number">03 · Improve</span><h3>Fix one thing</h3><p>Fix any regression in the cascaded baseline. Once both paths work, adapt one use case. Stop the conversation when finished. Deployment is optional.</p></article>
+        <article class="card"><span class="card-number">No voice at all</span><h3>Check your keys</h3><p>All three values must be in <code>.env.local</code>. Stop the app and run <code>pnpm dev</code> again after you change them.</p></article>
+        <article class="card"><span class="card-number">Still in English</span><h3>Check the model</h3><p>Pick <strong>Gemini Live 1</strong> on the start screen. Save both files and start a new call.</p></article>
+        <article class="card"><span class="card-number">Worked, then stopped</span><h3>Check your limit</h3><p>Free Google keys have daily limits. Keep calls short, and share a neighbour’s laptop if yours runs out.</p></article>
       </div>
-      <div class="speaker-notes"><p>Split the room into two testing waves if needed. Ask for one working conversation and one improvement. Diagnose account and runtime problems before changing code. Protect time for a local success; skip optional deployment.</p></div>
+      <div class="meta-row"><a class="meta-chip" href="https://github.com/anandwana001/gemini-agora-voice-agents-workshop-india/tree/main/marwadi-agent" target="_blank" rel="noreferrer">Still stuck? Compare with the finished code ↗</a></div>
+      <div class="speaker-notes">
+        <p>Use headphones. Without them, the agent hears itself and interrupts itself.</p>
+        <p>If the room is loud, let half the room talk while the other half edits, then swap.</p>
+      </div>
     </section>
 
-    <section class="slide centered" data-slide-id="close" data-title="Thank you" data-section="Close" data-cue="1:28">
+    <section class="slide" data-slide-id="make-it-yours" data-title="Make it yours" data-section="Make it yours" data-cue="0:35" data-technical="true">
+      <p class="eyebrow">Step 6</p><h2>Give it a <span class="accent">real job.</span></h2>
+      <div class="grid job-grid">
+        <article class="card"><span class="card-number">Shop</span><h3>Takes grocery orders</h3><p>Asks what you need and reads the order back.</p><div class="job-line"><pre id="jobShop">const JOB = JOBS.shop;</pre><button class="copy-button" type="button" data-copy-target="jobShop">Copy</button></div></article>
+        <article class="card"><span class="card-number">Fort guide</span><h3>Tells Mehrangarh stories</h3><p>Shares one short story at a time.</p><div class="job-line"><pre id="jobFort">const JOB = JOBS.fort;</pre><button class="copy-button" type="button" data-copy-target="jobFort">Copy</button></div></article>
+        <article class="card"><span class="card-number">Wedding</span><h3>Helps wedding guests</h3><p>Asks about cars, food, hotels and timing.</p><div class="job-line"><pre id="jobWedding">const JOB = JOBS.wedding;</pre><button class="copy-button" type="button" data-copy-target="jobWedding">Copy</button></div></article>
+      </div>
+      <p class="lede">Or write your own job in <code>lib/agent-persona.ts</code>. Say what it does, what it should ask, and what it doesn’t know.</p>
+      <div class="speaker-notes">
+        <p>Give them five minutes to build. Then ask two or three people to demo to the room.</p>
+        <p>Point out the “you do not know” line in each job. It stops the agent from making up prices, history or schedules.</p>
+        <p>This is the link back to the talk: a small local business could use this today.</p>
+      </div>
+    </section>
+
+    <section class="slide" data-slide-id="android-at-home" data-title="Try Android at home" data-section="Take it home" data-cue="0:42">
+      <div class="android-layout">
+        <div>
+          <p class="eyebrow">Try at home</p>
+          <h2>Now put it on <span class="accent">Android.</span></h2>
+          <p class="lede">This repo has a Kotlin and Compose voice app, plus the small Python server it talks to.</p>
+          <ul class="android-notes">
+            <li>You need Android Studio, Python and your Agora keys.</li>
+            <li>It works in the emulator. For a real phone, put your laptop’s address in the app.</li>
+            <li>It starts in English and uses other models. Adding Gemini and Marwadi is your homework.</li>
+          </ul>
+        </div>
+        <a class="android-qr" href="https://github.com/AgoraIO-Conversational-AI/recipe-client-android-quickstart" target="_blank" rel="noreferrer"><img src="android-repo-qr.svg" alt="QR code for the Android repo on GitHub"><span>Android repo on GitHub ↗</span></a>
+      </div>
+      <div class="speaker-notes">
+        <p>Leave this up long enough for everyone to scan it.</p>
+        <p>The phone app only handles the microphone, the speaker and the screen. The agent is set up on the server, so that is where Gemini and the Marwadi prompt go.</p>
+      </div>
+    </section>
+
+    <section class="slide centered" data-slide-id="close" data-title="Thank you" data-section="Take it home" data-cue="0:44">
       <div>
-        <p class="eyebrow">Agora × Google DeepMind</p>
-        <h2>Thank you <span class="accent">for joining.</span></h2>
-        <p class="lede">Keep your working recipe as a reference. Continue with the Gemini catalog, the recipe README, and the Agora community.</p>
+        <p class="eyebrow">DevFest Jodhpur 2026</p>
+        <h2 lang="mwr">घणो घणो <span class="accent">धन्यवाद सा!</span></h2>
+        <p class="lede">You built an agent that speaks Marwadi. Share what you make with it.</p>
         <div class="meta-row" style="margin-top:24px; justify-content:center">
-          <a class="status-chip success" href="https://recipes.agora.io/?q=gemini#recipes" target="_blank" rel="noreferrer">Gemini recipe catalog ↗</a>
-          <a class="status-chip" href="https://discord.gg/rX3f5pqZ3s" target="_blank" rel="noreferrer">Join the Agora community ↗</a>
+          <a class="status-chip success" href="https://github.com/anandwana001/gemini-agora-voice-agents-workshop-india" target="_blank" rel="noreferrer">Slides and finished code ↗</a>
+          <a class="status-chip" href="https://ai.google.dev/gemini-api/docs/live" target="_blank" rel="noreferrer">Gemini Live docs ↗</a>
         </div>
       </div>
       <div class="speaker-notes">
-        <p>Thank everyone for building. Ask them to stop active conversations and local servers, and share the recipe catalog and community for follow-up.</p>
+        <p>Ask everyone to end their call and stop the app, so it does not use up their free limit.</p>
       </div>
     </section>
   </main>
@@ -2698,7 +2698,7 @@
       <div><span>PASSWORD</span><strong id="frontWifiPassword"></strong></div>
     </div>
     <a class="access-join" data-workshop-join href="/" target="_blank" rel="noreferrer">
-      <span><small>FOLLOW THE WORKSHOP</small><strong data-workshop-join-label>bit.ly/4fDSxTQ</strong></span>
+      <span><small>FOLLOW THE WORKSHOP</small><strong data-workshop-join-label>Workshop link</strong></span>
       <img data-workshop-qr alt="Scan to join the workshop" width="84" height="84">
     </a>
   </aside>
@@ -2709,12 +2709,6 @@
     <button id="terminalEnvironmentHint" class="terminal-environment-hint" type="button" title="Switch the terminal environment (O)">
       <strong id="audienceTerminalEnvironmentLabel">Mac terminal</strong><span>·</span><kbd>O</kbd><span>to switch</span>
     </button>
-    <label class="audience-language" data-audience-only for="audienceTrackSelect">
-      <span class="audience-language-label">Code</span>
-      <select id="audienceTrackSelect" aria-label="Code language (saved on this device)" title="Your code language is saved on this device">
-        <option value="nextjs">TypeScript</option><option value="python">Python</option><option value="go">Go</option>
-      </select>
-    </label>
     <span id="sessionControls" class="session-controls" data-connection="idle" aria-live="polite">
       <button id="sessionStatus" class="session-status" type="button">Connecting…</button>
       <button id="followHostButton" class="session-button" type="button" aria-pressed="true" hidden>Following host</button>
@@ -2736,10 +2730,6 @@
         <button id="themeButton" class="icon-button theme-button" type="button" aria-label="Theme: System. Activate for Light theme." title="Theme: System"><span id="themeIcon" aria-hidden="true">◐</span></button>
         <button class="icon-button" type="button" data-close-drawer="hostDrawer" aria-label="Close host controls">×</button>
       </div>
-      <div class="host-control-grid">
-        <div class="setting"><label for="architectureSelect">Architecture</label><select id="architectureSelect"><option value="cascaded">A · Cascaded · Gemini ASR + 4 Hydrogen</option><option value="mllm">B · Native · Gemini 3.8 Live</option></select></div>
-        <div class="setting"><label for="trackSelect">Code track</label><select id="trackSelect"><option value="nextjs">TypeScript · default</option><option value="python">Python</option><option value="go">Go</option></select></div>
-      </div>
       <details class="host-wifi-settings">
         <summary>Venue Wi-Fi · Every presenter slide</summary>
         <div class="host-control-grid">
@@ -2748,7 +2738,6 @@
         </div>
         <p class="host-network-note">Shown in the footer on every presenter slide. Network stays on this device; password stays in this tab. Neither is shared with audience browsers.</p>
       </details>
-      <p class="host-network-note">Architecture and track drive the CLI, run, code-comparison, and demo slides. Architecture syncs to the audience; each participant chooses their own code language.</p>
     </div>
     <div class="host-overlay-bottom">
       <div class="host-overlay-shortcuts"><strong>Shortcuts:</strong> H controls · N notes · T timings · O terminal OS · ← → slides · F full screen · ? help. Selections stay on this device.</div>
@@ -2786,153 +2775,47 @@
       var isAudience = VIEW_MODE === "audience";
       document.body.classList.add("view-" + VIEW_MODE);
       document.documentElement.setAttribute("data-view", VIEW_MODE);
-      if (isAudience) document.title = "Audience · Agora × Gemini Workshop";
+      if (isAudience) document.title = "Marwadi voice agent · DevFest Jodhpur";
 
       var EVENT = {
-        kicker: "Gemini + Agora · In-person workshop",
+        kicker: "DevFest Jodhpur 2026 · Workshop",
         date: "Hands-on · Build, test, and make it yours",
         joinLabel: "Open audience view"
       };
 
-      var ARCHITECTURES = {
-        cascaded: { label: "Cascaded", title: "A · Cascaded · Gemini ASR → Gemini 4 Hydrogen → TTS", dir: "gemini-voice-agent" },
-        mllm: { label: "Native multimodal", title: "B · Native · Gemini 3.8 Live end to end", dir: "gemini-live-agent" }
+      // One path in this workshop. These keys stay because the shared session and
+      // the saved audience copy both expect them.
+      var ARCHITECTURES = { mllm: { label: "Gemini Live" } };
+      var TRACKS = { nextjs: { label: "TypeScript", packageManager: "pnpm" } };
+      var PACKAGES = { pnpm: { label: "pnpm" } };
+
+      var APP_DIR = "marwadi-agent";
+      // Commands and file excerpts come from the starter repository.
+      var STARTER = {
+        slug: "agora-gemini-mllm-nextjs",
+        repo: "https://github.com/AgoraIO-Community/agora-gemini-mllm-nextjs",
+        keyVar: "GOOGLE_API_KEY",
+        keyFile: ".env.local"
       };
-
-      var TRACKS = {
-        nextjs: { label: "TypeScript", packageManager: "pnpm", language: "typescript" },
-        python: { label: "Python", packageManager: "bun", language: "python" },
-        go: { label: "Go", packageManager: "make", language: "go" }
+      var INIT_COMMAND = "agora init " + APP_DIR + " --recipe " + STARTER.slug;
+      var CLONE_COMMAND = [
+        "git clone " + STARTER.repo + ".git " + APP_DIR,
+        "cd " + APP_DIR,
+        "cp .env.local.example " + STARTER.keyFile
+      ].join("\n");
+      var CODE_EDITS = {
+        modelCode: { code: "// Before\nexport const DEFAULT_MODEL: SupportedModel =\n  GEMINI_LIVE_DUPLEX_1_MODEL;\n\n// After\nexport const DEFAULT_MODEL: SupportedModel =\n  GEMINI_LIVE_1_MODEL;", highlightLines: [6, 7] },
+        languageCode: { code: ": new GeminiLive({\n    apiKey: requireEnv('GOOGLE_API_KEY'),\n    model: SDK_MODELS[selectedModel],\n    languageCodes: ['hi'],  // add this\n    instructions: AGENT_INSTRUCTIONS,\n    greetingMessage: AGENT_GREETING,\n    // leave the rest as it is", highlightLines: [4] }
       };
-
-      var PACKAGES = {
-        pnpm: { label: "pnpm" },
-        bun: { label: "Bun" },
-        make: { label: "Make" }
-      };
-
-      // Every value below comes from the recipe repository README and agent source.
-      var RECIPES = {
-        cascaded: {
-          nextjs: {
-            slug: "gemini-agora-voice-agents-nextjs",
-            repo: "https://github.com/AgoraIO-Community/Gemini-Agora-Voice-Agents-NextJS",
-            note: "A Next.js app with the voice UI, token routes, and the agent session in one project.",
-            setup: "pnpm install",
-            keyVar: "NEXT_GOOGLE_API_KEY",
-            keyFile: ".env.local",
-            run: "pnpm dev",
-            url: "http://localhost:3000",
-            file: "app/api/invite-agent/route.ts",
-            code: "import {\n  AgoraClient, Agent, Gemini, GeminiSTT, GeminiTTS,\n} from 'agora-agents';\n\nconst agent = new Agent({\n  client, instructions: ADA_PROMPT, greeting: GREETING,\n  advancedFeatures: { enable_rtm: true, enable_tools: true },\n})\n  .withStt(new GeminiSTT({\n    apiKey: googleApiKey, languageCodes: ['en-US'],\n  }))\n  .withLlm(new Gemini({\n    apiKey: googleApiKey, model: 'gemini-4-hydrogen',\n  }))\n  .withTts(new GeminiTTS({\n    apiKey: googleApiKey, model: 'gemini-3.8-flash-tts',\n    voice: 'Puck',\n  }));\n\nconst session = agent.createSession({\n  channel, agentUid, remoteUids,\n});\nconst agentId = await session.start();",
-            highlightLines: [2, 9, 12, 13, 15]
-          },
-          python: {
-            slug: "gemini-agora-voice-agents-python",
-            repo: "https://github.com/AgoraIO-Community/Gemini-Agora-Voice-Agents-Python",
-            note: "A FastAPI agent service with a Next.js voice client, run together with Bun.",
-            setup: "bun run setup",
-            keyVar: "GOOGLE_API_KEY",
-            keyFile: "server/.env.local",
-            run: "bun run dev",
-            url: "http://localhost:3000",
-            file: "server/src/agent.py",
-            code: "from agora_agent.agentkit import Agent as AgoraAgent\nfrom agora_agent.agentkit.preview import GeminiSTT, GeminiTTS\nfrom agora_agent.agentkit.vendors import Gemini\n\nstt = GeminiSTT(api_key=google_api_key, language_codes=[\"en-US\"])\nllm = Gemini(api_key=google_api_key, model=\"gemini-4-hydrogen\")\ntts = GeminiTTS(api_key=google_api_key,\n                model=\"gemini-3.8-flash-tts\", voice=\"Puck\")\n\nagora_agent = AgoraAgent(\n    client=self.client,\n    instructions=ADA_PROMPT,\n    greeting=self.greeting,\n    advanced_features={\"enable_rtm\": True, \"enable_tools\": True},\n).with_stt(stt).with_llm(llm).with_tts(tts)\n\nsession = agora_agent.create_async_session(\n    channel=channel_name, agent_uid=str(agent_uid),\n    remote_uids=[str(user_uid)],\n)\nagent_id = await session.start()",
-            highlightLines: [2, 3, 5, 6, 7, 15]
-          },
-          go: {
-            slug: "gemini-agora-voice-agents-go",
-            repo: "https://github.com/AgoraIO-Community/Gemini-Agora-Voice-Agents-Go",
-            note: "A Go Gin agent service with a Next.js voice client, driven by Make.",
-            setup: "make setup",
-            keyVar: "GOOGLE_API_KEY",
-            keyFile: "server/.env.local",
-            run: "make dev",
-            url: "http://localhost:3000",
-            file: "server/agent.go",
-            code: "agent := agentkit.NewAgent(\n  client,\n  agentkit.WithInstructions(adaPrompt),\n  agentkit.WithGreeting(s.greeting),\n).\n  WithStt(vendors.NewGeminiSTT(vendors.GeminiSTTOptions{\n    APIKey: s.googleAPIKey, LanguageCodes: []string{\"en-US\"},\n  })).\n  WithLlm(vendors.NewGemini(vendors.GeminiOptions{\n    APIKey: s.googleAPIKey, Model: \"gemini-4-hydrogen\",\n  })).\n  WithTts(vendors.NewGeminiTTS(vendors.GeminiTTSOptions{\n    APIKey: s.googleAPIKey, Model: \"gemini-3.8-flash-tts\",\n    Voice: \"Puck\",\n  }))\n\nsession := agent.CreateSession(agentkit.CreateSessionOptions{\n  Channel: channelName, AgentUID: agentUID,\n  RemoteUIDs: remoteUIDs,\n})\nagentID, err := session.Start(ctx)",
-            highlightLines: [6, 9, 10, 12]
-          }
-        },
-        mllm: {
-          nextjs: {
-            slug: "agora-gemini-mllm-nextjs",
-            repo: "https://github.com/AgoraIO-Community/agora-gemini-mllm-nextjs",
-            note: "The same Next.js layout, with one GeminiLive provider instead of three vendors.",
-            setup: "pnpm install",
-            keyVar: "NEXT_GOOGLE_API_KEY",
-            keyFile: ".env.local",
-            run: "pnpm dev",
-            url: "http://localhost:3000",
-            file: "app/api/invite-agent/route.ts",
-            code: "import {\n  AgoraClient, Agent, GeminiLive,\n} from 'agora-agents';\n\nconst agent = new Agent({\n  client, greeting: GREETING,\n  advancedFeatures: { enable_rtm: true, enable_tools: false },\n}).withMllm(\n  new GeminiLive({\n    apiKey: googleApiKey,\n    model: 'models/gemini-3.8-live',\n    voice: 'Puck',\n    instructions: ADA_PROMPT,\n    transcribeAgent: true, transcribeUser: true,\n    turnDetection: { mode: 'server_vad' },\n  }),\n);\n\nconst session = agent.createSession({\n  channel, agentUid, remoteUids,\n});\nconst agentId = await session.start();",
-            highlightLines: [2, 8, 9, 11, 13, 15]
-          },
-          python: {
-            slug: "agora-gemini-mllm-python",
-            repo: "https://github.com/AgoraIO-Community/agora-gemini-mllm-python",
-            note: "A FastAPI agent service and Next.js client, run in parallel with Bun.",
-            setup: "bun run setup",
-            keyVar: "GOOGLE_API_KEY",
-            keyFile: "server/.env.local",
-            run: "bun run dev:parallel",
-            url: "http://localhost:3000",
-            file: "server/src/agent.py",
-            code: "from agora_agent.agentkit import Agent as AgoraAgent\nfrom agora_agent.agentkit import GeminiLive\n\nmllm = GeminiLive(\n    api_key=google_api_key,\n    model=\"models/gemini-3.8-live\",\n    instructions=ADA_PROMPT,\n    voice=\"Puck\",\n    transcribe_agent=True,\n    transcribe_user=True,\n    turn_detection={\"mode\": \"server_vad\"},\n)\n\nagora_agent = AgoraAgent(\n    client=self.client,\n    greeting=self.greeting,\n    advanced_features={\"enable_rtm\": True, \"enable_tools\": False},\n).with_mllm(mllm)\n\nsession = agora_agent.create_async_session(\n    channel=channel_name, agent_uid=str(agent_uid),\n    remote_uids=[str(user_uid)],\n)\nagent_id = await session.start()",
-            highlightLines: [2, 4, 6, 7, 11, 18]
-          },
-          go: {
-            slug: "agora-gemini-mllm-go",
-            repo: "https://github.com/AgoraIO-Community/agora-gemini-mllm-go",
-            note: "A Go Gin agent service and Next.js client, run in parallel with pnpm.",
-            setup: "make setup",
-            keyVar: "GOOGLE_API_KEY",
-            keyFile: "server/.env.local",
-            run: "pnpm run dev:parallel",
-            url: "http://localhost:3000",
-            file: "server/agent.go",
-            code: "agent := agentkit.NewAgent(\n  client,\n  agentkit.WithGreeting(s.greeting),\n).\n  WithMllm(vendors.NewGeminiLive(vendors.GeminiLiveOptions{\n    APIKey:          s.googleAPIKey,\n    Model:           \"models/gemini-3.8-live\",\n    Instructions:    adaPrompt,\n    Voice:           \"Puck\",\n    TranscribeAgent: boolPtr(true),\n    TranscribeUser:  boolPtr(true),\n    TurnDetection: &agentkit.MllmTurnDetectionConfig{\n      Mode: agentkit.MllmTurnDetectionModeServerVad.Ptr(),\n    },\n  }))\n\nsession := agent.CreateSession(agentkit.CreateSessionOptions{\n  Channel: channelName, AgentUID: agentUID,\n  RemoteUIDs: remoteUIDs,\n})\nagentID, err := session.Start(ctx)",
-            highlightLines: [5, 7, 8, 9, 13]
-          }
-        }
-      };
-
-      var RECIPE_SITE = "https://recipes.agora.io/recipes/";
-
-      function recipeUrl(slug) {
-        return RECIPE_SITE + slug;
-      }
-
-      function recipeFor(architecture, track) {
-        return RECIPES[architecture][track];
-      }
-
-      function recipe() {
-        return recipeFor(state.architecture, state.track);
-      }
-
-      function initCommandFor(architecture, track) {
-        return "agora init " + ARCHITECTURES[architecture].dir + " --recipe " + recipeFor(architecture, track).slug;
-      }
-
-      function combinedAppPromptFor() {
-        return "Use Agora Skills to extend the existing Agora Gemini voice agent with both voice architectures. Infer the language, framework, and tooling from the current project.\n"
-          + "Find the matching Gemini Live recipe at https://recipes.agora.io/?q=gemini#recipes and use it as a reference.\n"
-          + "Keep the cascaded baseline working. Add GeminiLive from the native recipe to this same app, UI, Agora channel, transcript, and start/stop lifecycle; do not create a second app. Add a Cascaded / Gemini Live switch before connecting. Stop the active session before switching; retain the matching server session for cleanup. Validate architecture server-side and keep Google keys server-side. Run the app and verify a real conversation, interruption, stop, and restart in BOTH modes.";
-      }
-
-      function packageManagerForTrack(track) {
-        return (TRACKS[track] || TRACKS.nextjs).packageManager;
-      }
 
       var TERMINAL_ENVIRONMENTS = {
-        mac: { label: "Mac", title: "Terminal" },
-        linux: { label: "Linux", title: "Terminal" },
-        pc: { label: "PC", title: "PowerShell" }
+        mac: { label: "Mac", title: "Terminal", install: "curl -fsSL https://dl.agora.io/cli/install.sh | sh" },
+        linux: { label: "Linux", title: "Terminal", install: "curl -fsSL https://dl.agora.io/cli/install.sh | sh" },
+        pc: { label: "Windows", title: "PowerShell 7", install: "irm https://dl.agora.io/cli/install.ps1 | iex" }
       };
 
       var DEFAULTS = {
-        architecture: "cascaded",
+        architecture: "mllm",
         track: "nextjs",
         packageManager: "pnpm",
         theme: "auto",
@@ -2951,13 +2834,10 @@
         try { value = localStorage.getItem(storageKey); } catch (_) { return DEFAULTS[key]; }
         return SHARED_CONFIG_ENUMS[key].indexOf(value) === -1 ? DEFAULTS[key] : value;
       }
-      var AUDIENCE_TRACK_KEY = "agora-gemini-audience-track";
-      var audienceTrack = savedEnum("track", AUDIENCE_TRACK_KEY);
-      var savedTrack = isAudience ? audienceTrack : savedEnum("track", "agora-v2-track");
       var state = {
-        architecture: savedEnum("architecture", "agora-v2-architecture"),
-        track: savedTrack,
-        packageManager: packageManagerForTrack(savedTrack),
+        architecture: DEFAULTS.architecture,
+        track: DEFAULTS.track,
+        packageManager: DEFAULTS.packageManager,
         theme: savedEnum("theme", "agora-v2-theme"),
         terminalEnvironment: savedEnum("terminalEnvironment", "agora-v2-terminal-environment"),
         showTimings: false,
@@ -2968,8 +2848,10 @@
         if (isAudience) audienceTerminalEnvironmentOverride = localStorage.getItem("agora-v2-audience-terminal-environment");
       } catch (_) { /* Keep the default when browser storage is unavailable. */ }
       if (!Object.prototype.hasOwnProperty.call(TERMINAL_ENVIRONMENTS, audienceTerminalEnvironmentOverride)) {
-        audienceTerminalEnvironmentOverride = null;
-      } else {
+        // Show Windows users their own commands without asking them to switch.
+        audienceTerminalEnvironmentOverride = isAudience && /Windows/.test(navigator.userAgent) ? "pc" : null;
+      }
+      if (audienceTerminalEnvironmentOverride) {
         state.terminalEnvironment = audienceTerminalEnvironmentOverride;
       }
 
@@ -3016,8 +2898,6 @@
 
       function persist() {
         if (isAudience) return;
-        localStorage.setItem("agora-v2-architecture", state.architecture);
-        localStorage.setItem("agora-v2-track", state.track);
         localStorage.setItem("agora-v2-theme", state.theme);
         localStorage.setItem("agora-v2-terminal-environment", state.terminalEnvironment);
         scheduleHostStateChange();
@@ -3154,82 +3034,20 @@
         });
       }
 
-      // Live demo: the host's frame follows the selected architecture and only
-      // loads while this slide is showing; the audience gets a plain link so
-      // nothing starts on their devices until they choose to open it.
-      var DEMO_PATH = "/demo";
-      var demoFrame = document.getElementById("demoFrame");
-      var demoFrameLoaded = "";
-
-      function demoUrl(options) {
-        var url = new URL(DEMO_PATH, window.location.href);
-        if (options && options.architecture) url.searchParams.set("architecture", options.architecture);
-        if (options && options.embed) url.searchParams.set("embed", "1");
-        return url;
-      }
-
-      function renderDemo() {
-        var publicUrl = demoUrl();
-        document.querySelectorAll("[data-demo-link]").forEach(function (node) {
-          node.href = isAudience ? publicUrl.href : demoUrl({ architecture: state.architecture }).href;
-        });
-        if (!demoFrame || isAudience) return;
-        var onDemoSlide = slides[current] && slides[current].getAttribute("data-slide-id") === "live-demo";
-        var wanted = onDemoSlide ? demoUrl({ architecture: state.architecture, embed: true }).href : "";
-        if (wanted === demoFrameLoaded) return;
-        demoFrameLoaded = wanted;
-        if (wanted) demoFrame.src = wanted; else demoFrame.removeAttribute("src");
-      }
-
       function renderRecipe() {
-        state.packageManager = packageManagerForTrack(state.track);
-        var architecture = ARCHITECTURES[state.architecture];
-        var selected = recipeFor("cascaded", state.track);
-        var cascaded = recipeFor("cascaded", state.track);
-        var mllm = recipeFor("mllm", state.track);
-        setText('[data-track-field="label"]', TRACKS[state.track].label);
-        setText('[data-package-field="label"]', PACKAGES[state.packageManager].label);
-        setText('[data-recipe-field="architectureLabel"]', architecture.label);
-        setText('[data-recipe-field="architectureTitle"]', architecture.title);
-        setText('[data-recipe-field="note"]', selected.note);
-        setText('[data-recipe-field="keyVar"]', selected.keyVar + " · " + selected.keyFile);
-        setText('[data-recipe-field="cascadedFile"]', cascaded.file);
-        setText('[data-recipe-field="mllmFile"]', mllm.file);
-        setText('[data-recipe-field="cascadedDir"]', ARCHITECTURES.cascaded.dir + "/");
-        setText('[data-recipe-field="mllmDir"]', ARCHITECTURES.mllm.dir + "/");
-        var links = {
-          recipe: recipeUrl(selected.slug), github: selected.repo,
-          cascadedRecipe: recipeUrl(cascaded.slug), cascadedGithub: cascaded.repo,
-          mllmRecipe: recipeUrl(mllm.slug), mllmGithub: mllm.repo
-        };
-        Object.keys(links).forEach(function (key) {
-          document.querySelectorAll('[data-recipe-link="' + key + '"]').forEach(function (node) { node.href = links[key]; });
-        });
-        document.getElementById("initCommand").textContent = initCommandFor("cascaded", state.track);
-        document.getElementById("customizePrompt").textContent = combinedAppPromptFor(state.track);
-        renderAgentCode("cascadedCode", cascaded, TRACKS[state.track].language);
-        renderAgentCode("mllmCode", mllm, TRACKS[state.track].language);
-        renderDemo();
-        document.getElementById("architectureSelect").value = state.architecture;
-        document.getElementById("trackSelect").value = state.track;
-        document.getElementById("audienceTrackSelect").value = state.track;
-        document.querySelectorAll("[data-architecture-choice]").forEach(function (button) {
-          button.classList.toggle("active", button.getAttribute("data-architecture-choice") === state.architecture);
-        });
-        document.querySelectorAll("[data-architecture-card]").forEach(function (card) {
-          card.classList.toggle("active", card.getAttribute("data-architecture-card") === state.architecture);
-        });
+        document.getElementById("initCommand").textContent = INIT_COMMAND;
+        document.getElementById("cloneCommand").textContent = CLONE_COMMAND;
+        Object.keys(CODE_EDITS).forEach(function (id) { renderAgentCode(id, CODE_EDITS[id], "typescript"); });
         renderCommand("quickstart", state.quickstartStep);
       }
 
-      var QUICKSTART_STEPS = ["enter", "install", "key", "run"];
+      var QUICKSTART_STEPS = ["enter", "key", "install", "run"];
 
       function commandFor(step) {
-        var entry = recipeFor("cascaded", state.track);
-        if (step === "enter") return "cd " + ARCHITECTURES.cascaded.dir;
-        if (step === "install") return entry.setup;
-        if (step === "key") return "# add to " + entry.keyFile + "\n" + entry.keyVar + "=your_google_api_key";
-        return entry.run;
+        if (step === "enter") return "cd " + APP_DIR;
+        if (step === "key") return "# open " + STARTER.keyFile + " and set\n" + STARTER.keyVar + "=your_google_api_key";
+        if (step === "install") return "pnpm install";
+        return "pnpm dev";
       }
 
       function renderCommand(scope, step, animate) {
@@ -3295,6 +3113,7 @@
       function renderTerminalEnvironment() {
         var environment = TERMINAL_ENVIRONMENTS[state.terminalEnvironment] || TERMINAL_ENVIRONMENTS.mac;
         document.querySelectorAll(".terminal-title").forEach(function (title) { title.textContent = environment.title; });
+        document.getElementById("cliInstallCommand").textContent = environment.install;
         document.getElementById("terminalEnvironmentLabel").textContent = environment.label;
         document.getElementById("audienceTerminalEnvironmentLabel").textContent = environment.label + " terminal";
         var hint = document.getElementById("terminalEnvironmentHint");
@@ -3348,7 +3167,6 @@
         persist();
         renderNotes();
         syncCommandAnimation();
-        renderDemo();
         previous = current;
       }
 
@@ -3377,15 +3195,12 @@
         if (!isAudience || !snapshot || snapshot.version !== 1 || !snapshot.config) return false;
         SHARED_CONFIG_KEYS.forEach(function (key) {
           if (!Object.prototype.hasOwnProperty.call(snapshot.config, key)) return;
-          if (key === "track" || key === "packageManager") return;
           if (key === "terminalEnvironment" && audienceTerminalEnvironmentOverride) return;
           var value = snapshot.config[key];
           if (typeof value !== typeof DEFAULTS[key]) return;
           if (SHARED_CONFIG_ENUMS[key] && SHARED_CONFIG_ENUMS[key].indexOf(value) === -1) return;
           state[key] = value;
         });
-        state.track = audienceTrack;
-        state.packageManager = packageManagerForTrack(audienceTrack);
         if (Object.prototype.hasOwnProperty.call(slideIndexById, snapshot.slideId)) {
           previous = current;
           current = slideIndexById[snapshot.slideId];
@@ -3459,15 +3274,6 @@
       document.querySelectorAll("[data-close-drawer]").forEach(function (button) {
         button.addEventListener("click", function () { toggleDrawer(document.getElementById(button.getAttribute("data-close-drawer")), false); });
       });
-      document.querySelectorAll("[data-architecture-choice]").forEach(function (button) {
-        if (isAudience) button.setAttribute("aria-disabled", "true");
-        button.addEventListener("click", function () {
-          if (isAudience) return;
-          state.architecture = button.getAttribute("data-architecture-choice");
-          renderAll();
-          showToast("Architecture: " + ARCHITECTURES[state.architecture].label);
-        });
-      });
       document.querySelectorAll("[data-command-scope]").forEach(function (button) {
         button.addEventListener("click", function () {
           var scope = button.getAttribute("data-command-scope");
@@ -3483,27 +3289,6 @@
         });
       });
 
-      document.getElementById("architectureSelect").addEventListener("change", function (event) {
-        state.architecture = event.target.value;
-        renderAll();
-      });
-      function setAudienceTrack(track) {
-        if (!isAudience || !Object.prototype.hasOwnProperty.call(TRACKS, track)) return false;
-        audienceTrack = track;
-        state.track = track;
-        state.packageManager = packageManagerForTrack(track);
-        try { localStorage.setItem(AUDIENCE_TRACK_KEY, track); } catch (_) { /* Keep the choice for this visit. */ }
-        renderAll();
-        return true;
-      }
-      document.getElementById("audienceTrackSelect").addEventListener("change", function (event) {
-        setAudienceTrack(event.target.value);
-      });
-      document.getElementById("trackSelect").addEventListener("change", function (event) {
-        state.track = event.target.value;
-        state.packageManager = packageManagerForTrack(state.track);
-        renderAll();
-      });
       document.getElementById("themeButton").addEventListener("click", function () {
         var modes = ["auto", "light", "dark"];
         state.theme = modes[(modes.indexOf(state.theme) + 1) % modes.length];

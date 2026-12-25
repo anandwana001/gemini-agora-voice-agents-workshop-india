@@ -4,34 +4,65 @@ import { describe, expect, it } from "vitest";
 const html = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
 const slideIds = [...html.matchAll(/<section class="slide[^"]*" data-slide-id="([^"]+)"/g)].map((m) => m[1]);
 
-describe("in-person deck structure", () => {
-  it("follows the hands-on flow: setup, foundation, recipes, customization, clinic, close", () => {
+describe("DevFest Jodhpur deck", () => {
+  it("goes from hearing the agent to running, teaching and changing it", () => {
     expect(slideIds).toEqual([
-      "welcome", "run-of-show", "room-setup",
-      "what-is-agora", "conversational-ai-pipeline", "mllm-pipeline", "compare-code", "two-architectures",
-      "install-cli", "init-recipe", "run-recipe",
-      "customize-recipe", "live-demo", "test-your-agent",
-      "close"
+      "welcome", "run-of-show", "live-demo", "mllm-pipeline",
+      "room-setup", "install-cli", "init-recipe", "clone-repo", "run-recipe",
+      "set-language", "teach-marwadi", "test-your-agent",
+      "make-it-yours", "android-at-home", "close"
     ]);
   });
 
-  it("opens with a build-along agenda matching the slide order", () => {
-    const slide = html.slice(html.indexOf('data-slide-id="run-of-show"'), html.indexOf('data-slide-id="what-is-agora"'));
-    const steps = [...slide.matchAll(/<li class="agenda-item[^"]*">.*?<strong>(.*?)<\/strong>/g)].map((m) => m[1]);
-    expect(steps).toEqual(["About Agora", "Voice &amp; Conversational AI architectures", "Using Gemini with Agora Conversational AI", "Live demos"]);
-    expect(slideIds).not.toContain("qa");
-    expect(slide).not.toMatch(/podcast/i);
+  it("fits in 45 minutes with cues in order", () => {
+    const cues = [...html.matchAll(/data-slide-id="[^"]+"[^>]*data-cue="0:(\d\d)"/g)].map((m) => Number(m[1]));
+    expect(cues).toHaveLength(slideIds.length);
+    expect(cues).toEqual([...cues].sort((a, b) => a - b));
+    expect(cues.at(-1)).toBeLessThan(45);
   });
 
-  it("labels all three Gemini stages in the cascaded recipe", () => {
-    expect(html).toContain("Gemini 3.5 Transcribe Live");
-    expect(html).toContain("Gemini 4 Hydrogen");
-    expect(html).toContain("Voice synthesis");
-    expect(html).toContain("Synthesized audio stream");
-    expect(html).toContain("Agora SD-RTN®");
-    expect(html).toContain("Gemini 3.8 Flash TTS");
-    expect(html).toContain("GeminiTTS");
-    expect(html).not.toContain("MiniMaxTTS");
+  it("lists the four parts in the plan", () => {
+    const steps = [...html.matchAll(/<li class="agenda-item[^"]*">.*?<strong>(.*?)<\/strong>/g)].map((m) => m[1]);
+    expect(steps).toEqual(["Hear it", "Run it", "Teach it Marwadi", "Make it yours"]);
+  });
+
+  it("leaves nothing from the three-stage pipeline or the 90-minute site", () => {
+    expect(html).not.toMatch(/Hydrogen|GeminiSTT|GeminiTTS|NEXT_GOOGLE_API_KEY|bit\.ly/);
+  });
+
+  it("builds every setup command for the starter app", () => {
+    const code = html.slice(html.indexOf("      var APP_DIR ="), html.indexOf("      var DEFAULTS ="));
+    const step = html.slice(html.indexOf("      function commandFor(step)"), html.indexOf("      function renderCommand"));
+    const out = new Function(code + step + "\nreturn { INIT_COMMAND, CLONE_COMMAND, TERMINAL_ENVIRONMENTS, commandFor };")();
+    expect(out.INIT_COMMAND).toBe("agora init marwadi-agent --recipe agora-gemini-mllm-nextjs");
+    expect(out.CLONE_COMMAND.split("\n")).toEqual([
+      "git clone https://github.com/AgoraIO-Community/agora-gemini-mllm-nextjs.git marwadi-agent",
+      "cd marwadi-agent", "cp .env.local.example .env.local"
+    ]);
+    expect(out.TERMINAL_ENVIRONMENTS.mac.install).toContain("install.sh");
+    expect(out.TERMINAL_ENVIRONMENTS.pc.install).toContain("install.ps1");
+    expect(["enter", "key", "install", "run"].map(out.commandFor)).toEqual([
+      "cd marwadi-agent", "# open .env.local and set\nGOOGLE_API_KEY=your_google_api_key", "pnpm install", "pnpm dev"
+    ]);
+  });
+
+  it("gives every copy button something to copy", () => {
+    const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+    const targets = [...html.matchAll(/data-copy-target="([^"]+)"/g)].map((m) => m[1]);
+    expect(targets.length).toBeGreaterThan(8);
+    expect(targets.filter((id) => !ids.has(id))).toEqual([]);
+  });
+
+  it("offers only jobs that the persona file defines", () => {
+    const persona = html.slice(html.indexOf('<pre id="personaFile">'), html.indexOf("</pre>", html.indexOf('<pre id="personaFile">')));
+    for (const [, job] of html.matchAll(/const JOB = JOBS\.(\w+);/g)) expect(persona).toContain(`  ${job}: \``);
+  });
+
+  it("shows the same persona file that the finished agent uses", () => {
+    const start = html.indexOf('<pre id="personaFile">') + '<pre id="personaFile">'.length;
+    const shown = html.slice(start, html.indexOf("</pre>", start)).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+    const file = readFileSync(new URL("../marwadi-agent/lib/agent-persona.ts", import.meta.url), "utf8");
+    expect(shown.trim()).toBe(file.trim());
   });
 
   it("shows the native loop with SD-RTN underneath and timed in/out paths", () => {
@@ -43,25 +74,6 @@ describe("in-person deck structure", () => {
     expect((html.match(/class="loop-dot (in|out)"/g) || []).length).toBe(6);
     expect(html).toContain("AUDIO → AUDIO");
     expect(html).toContain("animation: loop-out-left var(--loop-cycle)");
-  });
-
-  it("publishes every Gemini recipe slug for both architectures and all three tracks", () => {
-    for (const slug of [
-      "gemini-agora-voice-agents-nextjs", "gemini-agora-voice-agents-python", "gemini-agora-voice-agents-go",
-      "agora-gemini-mllm-nextjs", "agora-gemini-mllm-python", "agora-gemini-mllm-go"
-    ]) {
-      expect(html).toContain(`slug: "${slug}"`);
-    }
-    expect(html).toContain('"agora init " + ARCHITECTURES[architecture].dir + " --recipe "');
-  });
-
-  it("links every recipe to its recipes.agora.io page and offers a GitHub button", () => {
-    expect(html).toContain('var RECIPE_SITE = "https://recipes.agora.io/recipes/"');
-    for (const link of ["recipe", "github"]) {
-      expect(html).toContain(`data-recipe-link="${link}"`);
-    }
-    expect(html).toContain('href="https://recipes.agora.io/recipes/agora-gemini-mllm-nextjs"');
-    expect((html.match(/class="github-button"/g) || []).length).toBeGreaterThanOrEqual(1);
   });
 
   it("shares architecture and track with the audience but never a credential", () => {
@@ -79,24 +91,6 @@ describe("in-person deck structure", () => {
     const defined = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
     for (const scope of ["quickstart"]) { referenced.add(`${scope}Command`); referenced.add(`${scope}CommandLabel`); }
     expect([...referenced].filter((id) => !defined.has(id))).toEqual([]);
-  });
-
-  it("embeds the demo for the host only and gives the audience a self-service link", () => {
-    const slide = html.slice(html.indexOf('data-slide-id="live-demo"'), html.indexOf('data-slide-id="test-your-agent"'));
-    expect(slide).toMatch(/<div class="demo-embed" data-host-only>\s*<iframe id="demoFrame"[^>]*allow="microphone; autoplay"/);
-    expect(slide).not.toMatch(/<iframe[^>]*\ssrc=/);
-    expect(slide).toMatch(/<div class="demo-invite" data-audience-only>/);
-    expect(slide).toContain('data-demo-link target="_blank"');
-    expect(html).toContain("body.view-host [data-audience-only] { display: none !important; }");
-    expect(html).toContain('demoUrl({ architecture: state.architecture, embed: true })');
-    expect(html).toContain('if (!demoFrame || isAudience) return;');
-  });
-
-  it("renders both agent implementations side by side", () => {
-    expect(html).toContain('id="cascadedCode"');
-    expect(html).toContain('id="mllmCode"');
-    expect(html).toContain('renderAgentCode("cascadedCode", cascaded, TRACKS[state.track].language)');
-    expect(html).toContain('renderAgentCode("mllmCode", mllm, TRACKS[state.track].language)');
   });
 
   describe("syntax highlighting", () => {
@@ -148,16 +142,12 @@ describe("in-person deck structure", () => {
       expect(types("if err != nil {", "go")).toContain("number:nil");
     });
 
-    it("round-trips every line of every recipe snippet without losing characters", () => {
-      const script = html.slice(html.indexOf("var RECIPES = {"), html.indexOf("var RECIPE_SITE"));
-      const snippets = [...script.matchAll(/code: ("(?:[^"\\]|\\.)*")/g)].map((m) => JSON.parse(m[1]));
-      expect(snippets).toHaveLength(6);
-      for (const language of ["typescript", "python", "go"]) {
-        for (const snippet of snippets) {
-          for (const line of snippet.split("\n")) {
-            expect(tokenize(line, language).map((t) => t.text).join("")).toBe(line);
-          }
-        }
+    it("keeps every character of the code edits", () => {
+      const block = html.slice(html.indexOf("var CODE_EDITS = {"), html.indexOf("var TERMINAL_ENVIRONMENTS"));
+      const snippets = [...block.matchAll(/code: ("(?:[^"\\]|\\.)*")/g)].map((m) => JSON.parse(m[1]));
+      expect(snippets).toHaveLength(2);
+      for (const line of snippets.join("\n").split("\n")) {
+        expect(tokenize(line, "typescript").map((t) => t.text).join("")).toBe(line);
       }
     });
   });

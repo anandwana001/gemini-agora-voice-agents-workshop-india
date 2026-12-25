@@ -197,25 +197,25 @@ body.front-slide-active .topbar .brand { display: none; }
 }
 
 /* Build instructions stay beside a full-height, independently scrollable prompt. */
-[data-slide-id="customize-recipe"] { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-rows: minmax(0, 1fr); align-content: stretch; align-items: stretch; column-gap: 28px !important; }
-[data-slide-id="customize-recipe"] .customize-instructions { min-width: 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
-[data-slide-id="customize-recipe"] .customize-instructions > * { margin: 0; }
-[data-slide-id="customize-recipe"] h2 { font-size: clamp(32px, 3.5vw, 46px); line-height: 1.08; }
-[data-slide-id="customize-recipe"] .lede { font-size: 20px; line-height: 1.4; }
-[data-slide-id="customize-recipe"] .terminal { min-height: 0; flex: none; }
-[data-slide-id="customize-recipe"] .terminal-bar { padding: 9px 16px; }
-[data-slide-id="customize-recipe"] .terminal-body { min-height: 0; padding: 18px; padding-top: 44px; }
-[data-slide-id="customize-recipe"] .terminal-body pre { margin: 0; font-size: 18px; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
-[data-slide-id="customize-recipe"] .customize-prompt { display: flex; flex-direction: column; min-width: 0; min-height: 0; max-height: none; height: 100%; padding: 0; overflow: hidden; }
-[data-slide-id="customize-recipe"] .customize-prompt-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--panel-soft); flex: none; }
-[data-slide-id="customize-recipe"] .customize-prompt-header strong { font-size: 16px; }
-[data-slide-id="customize-recipe"] .customize-prompt-header .copy-button { position: static; }
-[data-slide-id="customize-recipe"] .customize-prompt pre { flex: 1; min-height: 0; margin: 0; padding: 20px; overflow: auto; font-size: 16px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+[data-slide-id="teach-marwadi"] { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-rows: minmax(0, 1fr); align-content: stretch; align-items: stretch; column-gap: 28px !important; }
+[data-slide-id="teach-marwadi"] .customize-instructions { min-width: 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+[data-slide-id="teach-marwadi"] .customize-instructions > * { margin: 0; }
+[data-slide-id="teach-marwadi"] h2 { font-size: clamp(32px, 3.5vw, 46px); line-height: 1.08; }
+[data-slide-id="teach-marwadi"] .lede { font-size: 20px; line-height: 1.4; }
+[data-slide-id="teach-marwadi"] .terminal { min-height: 0; flex: none; }
+[data-slide-id="teach-marwadi"] .terminal-bar { padding: 9px 16px; }
+[data-slide-id="teach-marwadi"] .terminal-body { min-height: 0; padding: 18px; padding-top: 44px; }
+[data-slide-id="teach-marwadi"] .terminal-body pre { margin: 0; font-size: 18px; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+[data-slide-id="teach-marwadi"] .customize-prompt { display: flex; flex-direction: column; min-width: 0; min-height: 0; max-height: none; height: 100%; padding: 0; overflow: hidden; }
+[data-slide-id="teach-marwadi"] .customize-prompt-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--panel-soft); flex: none; }
+[data-slide-id="teach-marwadi"] .customize-prompt-header strong { font-size: 16px; }
+[data-slide-id="teach-marwadi"] .customize-prompt-header .copy-button { position: static; }
+[data-slide-id="teach-marwadi"] .customize-prompt pre { flex: 1; min-height: 0; margin: 0; padding: 20px; overflow: auto; font-size: 16px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
 @media (max-width: 760px) {
-  [data-slide-id="customize-recipe"] { grid-template-columns: 1fr; grid-template-rows: auto auto; }
-  [data-slide-id="customize-recipe"] .customize-instructions { gap: 16px; }
-  [data-slide-id="customize-recipe"] .customize-prompt { height: auto; min-height: 320px; max-height: 70vh; }
-  [data-slide-id="customize-recipe"] .customize-prompt pre { font-size: 14px; }
+  [data-slide-id="teach-marwadi"] { grid-template-columns: 1fr; grid-template-rows: auto auto; }
+  [data-slide-id="teach-marwadi"] .customize-instructions { gap: 16px; }
+  [data-slide-id="teach-marwadi"] .customize-prompt { height: auto; min-height: 320px; max-height: 70vh; }
+  [data-slide-id="teach-marwadi"] .customize-prompt pre { font-size: 14px; }
 }
 /* Projector-readable supporting copy without changing the access footer. */
 .agenda-item p { font-size: 17px; }
@@ -256,4 +256,34 @@ body.front-slide-active .topbar .brand { display: none; }
   body.view-host.front-slide-active .front-content { padding: 16px 0; }
   body.view-host.front-slide-active .front-city { font-size: clamp(42px, 5vw, 72px); }
   body.view-host.front-slide-active .welcome-description { margin: 14px 0; }
+}
+
+/* DevFest Jodhpur slides. */
+.slide code { font-family: var(--font-mono); font-size: .92em; }
+.slide .lede a, .slide .card a:not(.meta-chip) { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+[lang="mwr"] { line-height: 1.35; }
+.say-grid .card h3 { font-size: 30px; }
+.say-grid .card p, .job-grid .card p, [data-slide-id="clone-repo"] .card li { font-size: 18px; }
+/* Commands must always be readable, so no typing effect here. */
+.slide.active .install-cli-terminal .workspace-command { clip-path: none; animation: none; }
+.install-cli-terminal .terminal-body { display: grid; justify-items: start; align-content: center; gap: 26px; }
+.install-cli-terminal .second-copy { top: auto; bottom: 16px; }
+[data-slide-id="mllm-pipeline"] .native-loop .cascade-node { min-height: 0; padding-bottom: 40px; }
+.android-layout h2 { margin: 12px 0 18px; }
+.clone-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+.clone-layout .terminal-body pre { padding-top: 34px; font-size: 18px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.clone-layout ol { margin: 0; padding-left: 22px; display: grid; gap: 12px; }
+[data-slide-id="set-language"] .code-compare-header { flex-wrap: wrap; }
+[data-slide-id="set-language"] .code-compare-header .copy-button { position: static; margin-left: auto; }
+[data-slide-id="set-language"] .code-compare .code-panel { min-height: 0; }
+[data-slide-id="set-language"] .code-compare .code-panel pre { font-size: 17px; }
+.job-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-soft); }
+.job-line pre { margin: 0; font-family: var(--font-mono); font-size: 14px; white-space: pre-wrap; }
+.job-line .copy-button { position: static; flex: none; }
+.android-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 48px; align-items: center; }
+.android-notes { margin: 24px 0 0; padding-left: 22px; display: grid; gap: 12px; font-size: 20px; line-height: 1.45; }
+.android-qr { display: grid; gap: 12px; justify-items: center; color: var(--ink); font-size: 18px; text-decoration: none; }
+.android-qr img { width: min(100%, 380px); max-height: 52vh; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+@media (max-width: 760px) {
+  .clone-layout, .android-layout { grid-template-columns: 1fr; gap: 20px; }
 }

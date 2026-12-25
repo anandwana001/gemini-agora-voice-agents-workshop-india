@@ -4,7 +4,7 @@ import tseslint from 'typescript-eslint';
 /** @type {import('eslint').Linter.Config[]} */
 const config = [
   // Generated output and the plain-JS deck runtime (linted by its own tests).
-  { ignores: ['.next/**', 'public/**', 'node_modules/**', 'src/**', 'scripts/**', 'tests/**'] },
+  { ignores: ['.next/**', 'public/**', 'node_modules/**', 'src/**', 'scripts/**', 'tests/**', 'marwadi-agent/**'] },
   ...coreWebVitals,
   {
     plugins: {
